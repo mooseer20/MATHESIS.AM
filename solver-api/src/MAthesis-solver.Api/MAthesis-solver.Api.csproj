@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mathesis-solver.Application\Mathesis-solver.Application.csproj" />
+    <ProjectReference Include="..\Mathesis-solver-Infrastructure\Mathesis-solver.Infrastructure.csproj" />
+    <ProjectReference Include="..\Mathsies-solver.Domain\Mathsies.solver.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MAthesis_solver.Api</RootNamespace>
+  </PropertyGroup>
+
+</Project>

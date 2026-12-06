@@ -1,0 +1,6 @@
+@MAthesis_solver.Api_HostAddress = http://localhost:5233
+
+GET {{Mathesis.Solver.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

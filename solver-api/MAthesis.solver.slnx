@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MAthesis-solver.Api/MAthesis-solver.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Mathsies-solver.Domain/">
+    <Project Path="src/Mathsies-solver.Domain/Mathsies.solver.Domain.csproj" />
+  </Folder>
+</Solution>

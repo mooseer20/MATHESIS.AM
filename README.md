@@ -1,33 +1,61 @@
 # MATHESIS.AM
 
-#  its for mathan-studnets who trying hard to solve any mathan problems, with the fully understanding its core concept just using
-# the profiles like wolfram alpha and another ones who doesnt show any  step bystep logic of solution
-
+MATHESIS.AM is a math project for students who want to understand how problems are solved. It aims to provide step-by-step explanations, unlike tools that show only the final answer.
 
 ## Structure
+
 - `engine/` — C++ math engine
-- `python/` — Python bridge & tooling
-- `docs/` — architecture & notes
-- `scripts/` — dev automation  (later)
+- `python/` — Python bridge and tooling
+- `solver-api/` — ASP.NET Core API
+- `docs/` — architecture notes and documentation
+- `scripts/` — development automation (planned)
 
 ## Solver API
 
+The diagram shows the current API routes and the request/response data for derivative and multiple-integral operations.
+
 ```mermaid
-flowchart TB
-    Client["HTTP client"]
+classDiagram
+    class Endpoints {
+        <<Route>>
+        +GET /api/Solver/Status
+        +POST /api/Derivative
+        +POST /api/MultiIntegral
+        +POST /api/Integral
+        +POST /api/Multivar
+        +POST /api/Series
+    }
 
-    subgraph API["solver-api endpoints"]
-        Status["GET /api/Solver/Status"]
-        Derivative["POST /api/Derivative"]
-        Integral["POST /api/Integral"]
-        MultiIntegral["POST /api/MultiIntegral"]
-        Multivar["POST /api/Multivar"]
-        Series["POST /api/Series"]
-    end
+    class DerivativeRequest {
+        +string Expression
+        +string Variable
+        +int Order
+    }
 
-    Client --> Status
-    Client --> Derivative
-    Client --> Integral
-    Client --> MultiIntegral
-    Client --> Multivar
-    Client --> Series
+    class DerivativeResponse {
+        +string OriginalExpression
+        +string Variable
+        +int Order
+        +string Result
+    }
+
+    class MultiIntegralRequest {
+        +string Expression
+        +string[] Variables
+        +double[] LowerBounds
+        +double[] UpperBounds
+    }
+
+    class MultiIntegralResponse {
+        +string Expression
+        +string[] Variables
+        +double[] LowerBounds
+        +double[] UpperBounds
+        +string Result
+    }
+
+    Endpoints ..> DerivativeRequest : accepts
+    Endpoints ..> DerivativeResponse : returns
+    Endpoints ..> MultiIntegralRequest : accepts
+    Endpoints ..> MultiIntegralResponse : returns
+```
